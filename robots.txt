@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /*/v*/
+Disallow: /kiranalang/dev/
+
+Sitemap: https://rvanveshana.github.io/sitemap-index.xml
+Sitemap: https://rvanveshana.github.io/kiranalang/sitemap-index.xml
+Sitemap: https://rvanveshana.github.io/kiranalang/api/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranaui/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranadb/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranaimg/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranaonnx/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranavec/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranareport/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranalint/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kiranadoc/sitemap.xml

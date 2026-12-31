@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="google-site-verification" content="59pdbV_lv1MNs9RVvuf3oJdwiEeBDFTIdBkjIcXxIVA">
+  <title>KiranaLang &amp; RV Anveshana — Open-Source Ecosystem Documentation Hub</title>
+  <meta name="description" content="Official documentation portal for KiranaLang and its native open-source ecosystem: KiranaUI, KiranaDB, KiranaIMG, KiranaONNX, KiranaVec, KiranaReport, KiranaLint, KiranaDoc, Kirana VS Code, and kproc — by Ravikirana Byadarahalli and RV Anveshana.">
+  <meta name="author" content="Ravikirana Byadarahalli">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#080a0f">
+  <link rel="canonical" href="https://rvanveshana.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080a0f'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23f59e0b'/%3E%3Cg stroke='%2314b8a6' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='32' y1='8' x2='32' y2='16'/%3E%3Cline x1='32' y1='48' x2='32' y2='56'/%3E%3Cline x1='8' y1='32' x2='16' y2='32'/%3E%3Cline x1='48' y1='32' x2='56' y2='32'/%3E%3Cline x1='15' y1='15' x2='21' y2='21'/%3E%3Cline x1='43' y1='43' x2='49' y2='49'/%3E%3Cline x1='49' y1='15' x2='43' y2='21'/%3E%3Cline x1='21' y1='43' x2='15' y2='49'/%3E%3C/g%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RV Anveshana Open-Source Hub">
+  <meta property="og:title" content="KiranaLang &amp; RV Anveshana — Open-Source Ecosystem Documentation Hub">
+  <meta property="og:description" content="Explore KiranaLang (Native AOT + VM + WASM) and its complete native desktop UI, async SQLite ORM, imaging, local AI, vector search, linting, and static docs ecosystem.">
+  <meta property="og:url" content="https://rvanveshana.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KiranaLang &amp; RV Anveshana — Open-Source Ecosystem Hub">
+  <meta name="twitter:description" content="Official documentation portal for KiranaLang and all RV Anveshana open-source libraries.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "RV Anveshana",
+    "url": "https://rvanveshana.com",
+    "logo": "https://rvanveshana.com/assets/logos/logo1.svg",
+    "founder": { "@type": "Person", "name": "Ravikirana Byadarahalli" },
+    "sameAs": [
+      "https://github.com/rvanveshana",
+      "https://rvanveshana.github.io/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #080a0f;
+      --surface: #0e131d;
+      --surface2: #141b29;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --teal: #14b8a6;
+      --teal-hi: #5eead4;
+      --amber-hi: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; max-width: 100%; overflow-x: clip;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(80% 50% at 15% 0%, rgba(245,158,11,.11), transparent 60%),
+        radial-gradient(70% 50% at 85% 0%, rgba(20,184,166,.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--teal-hi); text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 10, 15, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-in {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.02rem; color: var(--text);
+    }
+    .brand img { width: 28px; height: 28px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .nav-links a { font-size: .86rem; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(245,158,11,.15); color: var(--amber-hi) !important;
+      border: 1px solid rgba(245,158,11,.42);
+    }
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: .7rem; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--teal-hi); margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 auto 14px; max-width: 22ch;
+      font-size: clamp(2rem, 4.4vw, 3.15rem);
+      line-height: 1.12; letter-spacing: -.025em;
+    }
+    .hero p {
+      margin: 0 auto 24px; max-width: 64ch;
+      color: var(--muted); font-size: 1.02rem;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 10px 18px; border-radius: 10px;
+      font-size: .9rem; font-weight: 700; transition: transform .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), #ea580c);
+      color: #080a0f;
+    }
+    .btn-outline {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--teal); }
+    .sec-title {
+      margin: 28px 0 14px; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .sec-title small { font-size: .78rem; color: var(--muted); font-weight: 500; }
+    .grid {
+      display: grid; gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+    .card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px 20px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      transition: transform .16s, border-color .16s, box-shadow .16s;
+    }
+    .card:hover {
+      transform: translateY(-2px); border-color: rgba(20,184,166,.55);
+      box-shadow: 0 12px 30px rgba(0,0,0,.32);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card h3 { margin: 0; font-size: 1.06rem; color: var(--text); }
+    .tag {
+      font-size: .64rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px;
+      background: rgba(20,184,166,.14); color: var(--teal-hi);
+      border: 1px solid rgba(20,184,166,.32);
+    }
+    .tag-amber {
+      background: rgba(245,158,11,.15); color: var(--amber-hi);
+      border-color: rgba(245,158,11,.36);
+    }
+    .card p { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
+    .card-links { display: flex; gap: 12px; font-size: .83rem; font-weight: 700; }
+    .card-links a.sub { color: var(--muted); font-weight: 600; }
+    .card-links a.sub:hover { color: var(--text); }
+
+    @keyframes ko-rot { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes ko-rot-rev { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+    .ko-gallery {
+      position: relative; margin: 44px 0 24px; border-radius: 18px;
+      background: #080a0f; border: 1px solid var(--border); overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+    .ko-horizon {
+      position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+      background: linear-gradient(90deg, transparent, #f59e0b 35%, #14b8a6 65%, transparent);
+    }
+    .ko-wrap { position: relative; z-index: 1; padding: 34px 24px 26px; text-align: center; }
+    .ko-wrap h2 { margin: 4px 0 22px; font-size: 1.38rem; }
+    .ko-orbit-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; max-width: 680px; margin: 0 auto;
+    }
+    .ko-hero-tile, .ko-open-tile {
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      min-height: 205px; padding: 22px 18px; border-radius: 16px;
+      color: var(--text); overflow: hidden; transition: transform .2s, border-color .2s;
+    }
+    .ko-hero-tile {
+      background: rgba(17,22,33,.85); border: 1px solid rgba(148,163,184,.2);
+    }
+    .ko-hero-tile:hover { border-color: rgba(245,158,11,.6); transform: translateY(-2px); }
+    .ko-open-tile {
+      background: rgba(15,20,30,.45); border: 1px dashed rgba(148,163,184,.28);
+    }
+    .ko-open-tile:hover { border-color: var(--teal-hi); transform: translateY(-2px); }
+    .ko-rings {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;
+    }
+    .ko-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(148,163,184,.14); }
+    .ko-ring.r1 { width: 118px; height: 118px; animation: ko-rot 18s linear infinite; }
+    .ko-ring.r2 { width: 166px; height: 166px; border-style: dashed; border-color: rgba(94,234,212,.16); animation: ko-rot-rev 28s linear infinite; }
+    .ko-ring i { position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+    .ko-ring.r2 i { background: #14b8a6; box-shadow: 0 0 10px #14b8a6; }
+    .ko-core {
+      position: relative; z-index: 2; width: 70px; height: 70px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+      background: rgba(9,11,16,.96); border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 0 28px rgba(20,184,166,.22); margin-bottom: 12px;
+    }
+    .ko-core img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ko-tier { position: relative; z-index: 2; margin-top: 4px; font-size: .6rem; font-weight: 800; letter-spacing: .16em; color: #fbbf24; }
+    .ko-plus {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--teal-hi); border: 1px solid rgba(94,234,212,.35);
+      margin-bottom: 10px;
+    }
+    .ko-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.14);
+    }
+    .ko-act {
+      padding: 7px 15px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+    }
+    .ko-act-warm { background: rgba(245,158,11,.15); color: var(--amber-hi); border: 1px solid rgba(245,158,11,.42); }
+    .ko-act-ghost { background: rgba(255,255,255,.04); color: #cbd5e1; border: 1px solid rgba(148,163,184,.22); }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 38px;
+      color: var(--muted); font-size: .84rem; text-align: center;
+    }
+    footer a { color: var(--teal-hi); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-in">
+      <a class="brand" href="https://rvanveshana.github.io/">
+        <img src="https://rvanveshana.com/assets/logos/logo1.svg" alt="RV Anveshana">
+        <span>RV Anveshana · KiranaLang</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://rvanveshana.github.io/kiranalang/">KiranaLang Docs</a>
+        <a href="https://rvanveshana.github.io/kiranalang/playground/">WASM Playground</a>
+        <a href="https://github.com/rvanveshana" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="https://rvanveshana.com/contact/" target="_blank" rel="noopener">&hearts; Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">RV Anveshana Open-Source Documentation Hub</span>
+      <h1>KiranaLang &amp; Native Ecosystem</h1>
+      <p>Pythonic clarity compiled to Native AOT machine code — paired with zero-WebView GPU desktop UI, pure-async SQLite ORM, RAW imaging, local ONNX AI, vector search, linting, and ~0.1s static docs.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="https://rvanveshana.github.io/kiranalang/">Explore KiranaLang Docs &rarr;</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/playground/">Launch WASM Playground</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranadoc/latest/">Try KiranaDoc (~0.1s Docs)</a>
+      </div>
+    </section>
+
+    <h2 class="sec-title">Language &amp; Developer Tooling <small>Core Platform</small></h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaLang</h3><span class="tag tag-amber">v0.6 · Core</span></div>
+          <p>Trilingual (English, Kannada Unicode &amp; Kanglish) programming language with Bytecode VM, Native AOT compiler, 16 stdlib modules, LSP, and DAP debugger.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranalang/">Docs &rarr;</a>
+          <a href="https://rvanveshana.github.io/kiranalang/api/latest/">Stdlib API</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranalang" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaDoc</h3><span class="tag">~0.1s Static Docs</span></div>
+          <p>Universal zero-Node, zero-Python static documentation &amp; Markdown site generator for any language or project, with Mermaid, search, SEO &amp; KEP-002 KDoc.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranadoc/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranadoc" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaLint</h3><span class="tag">KEP-001 / 002</span></div>
+          <p>Fast native static analyzer enforcing KEP-001 style, correctness rules, and KEP-002 KDoc coverage across CLI, CI, and VS Code.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranalint/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranalint" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaReport</h3><span class="tag">Testing</span></div>
+          <p>Zero-CDN offline HTML test dashboards, normalized JSON, and CI-ready JUnit XML reporters for <code>kirana.testing</code>.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranareport/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranareport" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>Kirana VS Code</h3><span class="tag">IDE</span></div>
+          <p>Official VS Code extension with syntax highlighting, profile-isolated IntelliSense, native DAP debugging, formatter, and live KiranaLint.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranalang/tooling/vscode-extension/">Guide &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kirana-vscode" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>kproc</h3><span class="tag">Python / PyPI</span></div>
+          <p>Zero-dependency interactive OS process &amp; console control for Python with true millisecond timeouts, <code>read_until</code>, regex <code>expect</code>, and <code>asyncio</code> — powered by KiranaLang.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://pypi.org/project/kproc/" target="_blank" rel="noopener">PyPI &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kproc" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="sec-title">Native Desktop, Data &amp; AI Libraries <small>Production Stack</small></h2>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaUI</h3><span class="tag">Desktop UI</span></div>
+          <p>Zero-WebView reactive GPU desktop UI framework with fine-grained Signals, CSS styling, Indic OpenType font shaping, 9 charts, VirtualGrid &amp; headless testing.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranaui/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranaui" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaDB</h3><span class="tag">Async ORM</span></div>
+          <p>Pure-async embedded SQLite 3.55 WAL ORM with 8 field types, lazy QuerySets, PRAGMA auto-migrations, and high-throughput LRU BlobCache.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranadb/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranadb" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaIMG</h3><span class="tag">RAW / Color</span></div>
+          <p>Sub-millisecond camera RAW/EXIF engine, IEC linear studio color grading, tetrahedral 3D-LUTs, perceptual hashing, and CLIP AI tensors.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranaimg/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranaimg" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaONNX</h3><span class="tag">Local AI</span></div>
+          <p>Zero-copy local GPU/CPU ONNX Runtime v17 inference bridge (DirectML, CUDA, CoreML, CPU) and streaming offline ModelHub.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranaonnx/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranaonnx" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <div class="card-top"><h3>KiranaVec</h3><span class="tag">Vectors</span></div>
+          <p>Pure-Kirana AOT <code>f32</code> cosine/L2 vector search, 64-bit banded pHash deduplication, and temporal burst graph clustering.</p>
+        </div>
+        <div class="card-links">
+          <a href="https://rvanveshana.github.io/kiranavec/latest/">Docs &rarr;</a>
+          <a class="sub" href="https://github.com/rvanveshana/kiranavec" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="ko-gallery" aria-label="Sponsors">
+      <div class="ko-horizon" aria-hidden="true"></div>
+      <div class="ko-wrap">
+        <span class="eyebrow">Sponsors</span>
+        <h2>Powered by Our Sponsors</h2>
+        <div class="ko-orbit-row">
+          <a class="ko-hero-tile" href="https://rvanveshana.com" target="_blank" rel="noopener">
+            <div class="ko-rings" aria-hidden="true"><span class="ko-ring r1"><i></i></span><span class="ko-ring r2"><i></i></span></div>
+            <div class="ko-core"><img src="https://rvanveshana.com/assets/logos/logo1.svg" alt="RV Anveshana"></div>
+            <strong>RV Anveshana</strong>
+            <span class="ko-tier">FOUNDING SPONSOR</span>
+          </a>
+          <a class="ko-open-tile" href="https://rvanveshana.com/contact/" target="_blank" rel="noopener">
+            <span class="ko-plus" aria-hidden="true">+</span>
+            <strong>Your Logo Here</strong>
+            <span style="margin-top:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8">Platinum &amp; Gold Slot</span>
+          </a>
+        </div>
+        <div class="ko-bar">
+          <a class="ko-act ko-act-warm" href="https://razorpay.me/@ravikiranabyadarahalli" target="_blank" rel="noopener">&hearts; Support via Razorpay</a>
+          <a class="ko-act ko-act-ghost" href="https://rvanveshana.com/contact/" target="_blank" rel="noopener">Sponsor via RV Anveshana &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Author: <strong>Ravikirana Byadarahalli</strong> &middot;
+      Sponsored by <a href="https://rvanveshana.com" target="_blank" rel="noopener"><strong>RV Anveshana</strong></a> &middot;
+      <a href="https://rvanveshana.github.io/sitemap-index.xml">Master Sitemap Index</a> &middot;
+      <a href="https://rvanveshana.github.io/robots.txt">robots.txt</a>
+    </div>
+  </footer>
+</body>
+</html>
