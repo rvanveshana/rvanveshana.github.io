@@ -14,3 +14,5 @@ Sitemap: https://rvanveshana.github.io/kiranavec/sitemap.xml
 Sitemap: https://rvanveshana.github.io/kiranareport/sitemap.xml
 Sitemap: https://rvanveshana.github.io/kiranalint/sitemap.xml
 Sitemap: https://rvanveshana.github.io/kiranadoc/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kirana-vscode/sitemap.xml
+Sitemap: https://rvanveshana.github.io/kirana-embedded/sitemap.xml
