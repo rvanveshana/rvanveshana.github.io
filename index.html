@@ -452,14 +452,14 @@
       <div class="ko-wrap">
         <span class="eyebrow">Sponsors</span>
         <h2>Powered by Our Sponsors</h2>
-        <div class="ko-orbit-row">
+        <div class="ko-orbit-row" data-kp-shuffle="tier">
           <a class="ko-hero-tile" href="https://rvanveshana.com" target="_blank" rel="noopener">
             <div class="ko-rings" aria-hidden="true"><span class="ko-ring r1"><i></i></span><span class="ko-ring r2"><i></i></span></div>
             <div class="ko-core"><img src="https://rvanveshana.com/assets/logos/logo1.svg" alt="RV Anveshana"></div>
             <strong>RV Anveshana</strong>
             <span class="ko-tier">FOUNDING SPONSOR</span>
           </a>
-          <a class="ko-open-tile" href="https://rvanveshana.com/contact/" target="_blank" rel="noopener">
+          <a class="ko-open-tile" data-kp-pin="end" href="https://rvanveshana.com/contact/" target="_blank" rel="noopener">
             <span class="ko-plus" aria-hidden="true">+</span>
             <strong>Your Logo Here</strong>
             <span style="margin-top:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8">Platinum &amp; Gold Slot</span>
@@ -481,5 +481,18 @@
       <a href="https://rvanveshana.github.io/robots.txt">robots.txt</a>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('[data-kp-shuffle="tier"]').forEach(function (group) {
+      var kids = Array.from(group.children);
+      var fixed = kids.filter(function (el) { return el.getAttribute('data-kp-pin') === 'end'; });
+      var pool = kids.filter(function (el) { return el.getAttribute('data-kp-pin') !== 'end'; });
+      if (pool.length < 2) return;
+      for (var i = pool.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+      pool.concat(fixed).forEach(function (el) { group.appendChild(el); });
+    });
+  </script>
 </body>
 </html>
