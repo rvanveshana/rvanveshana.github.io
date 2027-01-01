@@ -161,7 +161,25 @@
       border-color: rgba(245,158,11,.36);
     }
     .card p { margin: 0 0 14px; font-size: .88rem; color: var(--muted); }
-    .card-links { display: flex; gap: 12px; font-size: .83rem; font-weight: 700; }
+    .tracks {
+      display: grid; gap: 12px; margin: 12px 0 28px;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    }
+    .track {
+      display: block; padding: 15px 17px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(20,27,41,.92), rgba(14,19,29,.92));
+      border: 1px solid var(--border); color: var(--text);
+      transition: transform .15s, border-color .15s;
+    }
+    .track:hover { transform: translateY(-2px); border-color: rgba(245,158,11,.5); }
+    .track-step {
+      display: inline-block; font-size: .64rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--amber-hi);
+      margin-bottom: 5px;
+    }
+    .track h3 { margin: 0 0 6px; font-size: .98rem; color: var(--text); }
+    .track p { margin: 0; font-size: .83rem; color: var(--muted); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px 12px; font-size: .82rem; font-weight: 700; }
     .card-links a.sub { color: var(--muted); font-weight: 600; }
     .card-links a.sub:hover { color: var(--text); }
 
@@ -243,6 +261,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="https://rvanveshana.github.io/kiranalang/">KiranaLang Docs</a>
+        <a href="https://rvanveshana.github.io/kiranalang/api/latest/">Stdlib API</a>
         <a href="https://rvanveshana.github.io/kiranalang/playground/">WASM Playground</a>
         <a href="https://github.com/rvanveshana" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -254,13 +273,38 @@
     <section class="hero">
       <span class="eyebrow">RV Anveshana Open-Source Documentation Hub</span>
       <h1>KiranaLang &amp; Native Ecosystem</h1>
-      <p>Pythonic clarity compiled to Native AOT machine code and bare-metal microcontroller firmware (.bin/.hex) — paired with zero-WebView GPU desktop UI, pure-async SQLite ORM, RAW imaging, local ONNX AI, vector search, visual Pin-Mux IDE, linting, and ~0.1s static docs.</p>
+      <p>Structured tutorials, practical how-to guides, architecture topics, and complete KDoc API references for KiranaLang (VM, Native AOT, bare-metal MCU firmware) and its native desktop, data, imaging, AI, embedded, and tooling stack.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="https://rvanveshana.github.io/kiranalang/">Explore KiranaLang Docs &rarr;</a>
-        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/playground/">Launch WASM Playground</a>
-        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranadoc/latest/">Try KiranaDoc (~0.1s Docs)</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/tutorials/01-cli-task-manager/">Hands-On Tutorials</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/playground/">WASM Playground</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranadoc/latest/">KiranaDoc (~0.1s Docs)</a>
       </div>
     </section>
+
+    <h2 class="sec-title">Start Here &mdash; Documentation Paths <small>Tutorials · How-to · Topics · Reference</small></h2>
+    <div class="tracks">
+      <a class="track" href="https://rvanveshana.github.io/kiranalang/tutorials/01-cli-task-manager/">
+        <span class="track-step">Track 01 · Language</span>
+        <h3>Learn KiranaLang Step by Step</h3>
+        <p>Install the toolchain, build a CLI app, serve JSON over HTTP, write tests, and compile to Native AOT.</p>
+      </a>
+      <a class="track" href="https://rvanveshana.github.io/kiranaui/latest/">
+        <span class="track-step">Track 02 · Desktop &amp; AI</span>
+        <h3>Native Desktop, Data &amp; Local AI</h3>
+        <p>Combine KiranaUI, KiranaDB, KiranaIMG, KiranaONNX, and KiranaVec into one standalone desktop binary.</p>
+      </a>
+      <a class="track" href="https://rvanveshana.github.io/kirana-embedded/latest/">
+        <span class="track-step">Track 03 · Embedded</span>
+        <h3>Microcontrollers &amp; Pin-Mux IDE</h3>
+        <p>Write zero-GC firmware for STM32, RP2040, ESP32-C3/C6, nRF52, and RISC-V with visual board maps.</p>
+      </a>
+      <a class="track" href="https://rvanveshana.github.io/kiranapkg/latest/">
+        <span class="track-step">Track 04 · Tooling</span>
+        <h3>Packages, Linting, Tests &amp; Docs</h3>
+        <p>Manage dependencies with kpkg, enforce KEP-001/002 with KiranaLint, report tests, and publish docs in ~0.1s.</p>
+      </a>
+    </div>
 
     <h2 class="sec-title">Language &amp; Developer Tooling <small>Core Platform</small></h2>
     <div class="grid">
@@ -271,6 +315,7 @@
         </div>
         <div class="card-links">
           <a href="https://rvanveshana.github.io/kiranalang/">Docs &rarr;</a>
+          <a href="https://rvanveshana.github.io/kiranalang/tutorials/01-cli-task-manager/">Tutorials</a>
           <a href="https://rvanveshana.github.io/kiranalang/api/latest/">Stdlib API</a>
           <a class="sub" href="https://github.com/rvanveshana/kiranalang" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -341,7 +386,8 @@
           <p>Zero-dependency interactive OS process &amp; console control for Python with true millisecond timeouts, <code>read_until</code>, regex <code>expect</code>, and <code>asyncio</code> — powered by KiranaLang.</p>
         </div>
         <div class="card-links">
-          <a href="https://pypi.org/project/kproc/" target="_blank" rel="noopener">PyPI &rarr;</a>
+          <a href="https://github.com/rvanveshana/kproc#documentation" target="_blank" rel="noopener">Docs &rarr;</a>
+          <a href="https://pypi.org/project/kproc/" target="_blank" rel="noopener">PyPI</a>
           <a class="sub" href="https://github.com/rvanveshana/kproc" target="_blank" rel="noopener">GitHub</a>
         </div>
       </article>
