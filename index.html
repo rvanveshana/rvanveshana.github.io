@@ -67,20 +67,30 @@
     }
     .nav-in {
       display: flex; align-items: center; justify-content: space-between;
-      height: 60px; gap: 12px;
+      min-height: 60px; padding: 10px 0; gap: 10px 16px; flex-wrap: wrap;
     }
     .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.02rem; color: var(--text);
+      display: inline-flex; align-items: center; gap: 9px;
+      font-weight: 800; font-size: 1rem; color: var(--text);
+      white-space: nowrap; flex-shrink: 0;
     }
-    .brand img { width: 28px; height: 28px; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .nav-links a { font-size: .86rem; font-weight: 600; color: var(--muted); }
+    .brand img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; }
+    .nav-links a { font-size: .85rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .nav-cta {
-      padding: 6px 13px; border-radius: 999px;
+      padding: 5px 12px; border-radius: 999px;
       background: rgba(245,158,11,.15); color: var(--amber-hi) !important;
       border: 1px solid rgba(245,158,11,.42);
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 14px; }
+      .nav-in { padding: 9px 0; gap: 8px; }
+      .brand { font-size: .92rem; }
+      .nav-links { width: 100%; justify-content: flex-start; gap: 6px 12px; }
+      .nav-links a { font-size: .8rem; }
+      .nav-cta { margin-left: auto; padding: 4px 10px; font-size: .78rem; }
+      .hero { padding: 32px 0 24px; }
     }
     .hero { padding: 56px 0 36px; text-align: center; }
     .eyebrow {
@@ -121,7 +131,7 @@
     .sec-title small { font-size: .78rem; color: var(--muted); font-weight: 500; }
     .grid {
       display: grid; gap: 14px;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     }
     .card {
       display: flex; flex-direction: column; justify-content: space-between;
