@@ -5,16 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Page Not Found — RV Anveshana Open-Source Hub</title>
   <style>
-    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:system-ui,sans-serif; background:#080a0f; color:#f1f5f9; text-align:center; padding:24px; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:#080a0f; color:#f1f5f9; text-align:center; padding:24px; line-height:1.6; }
+    .box { max-width:520px; }
+    p { color:#94a3b8; }
+    .links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 16px; margin-top:18px; }
     a { color:#5eead4; font-weight:700; text-decoration:none; }
     a:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
-  <div>
+  <div class="box">
     <h1>404 &mdash; Page Not Found</h1>
-    <p>That documentation page moved or does not exist.</p>
-    <p><a href="https://rvanveshana.github.io/">Return to the RV Anveshana &amp; KiranaLang Ecosystem Hub &rarr;</a></p>
+    <p>That documentation page moved or does not exist. Jump back to the hub or pick a documentation track below.</p>
+    <div class="links">
+      <a href="https://rvanveshana.github.io/">Ecosystem Hub &rarr;</a>
+      <a href="https://rvanveshana.github.io/kiranalang/">KiranaLang Docs</a>
+      <a href="https://rvanveshana.github.io/kiranalang/api/latest/">Stdlib API</a>
+      <a href="https://rvanveshana.github.io/kiranadoc/latest/">KiranaDoc</a>
+    </div>
   </div>
 </body>
 </html>
