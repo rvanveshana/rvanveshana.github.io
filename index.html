@@ -179,6 +179,21 @@
     }
     .track h3 { margin: 0 0 6px; font-size: .98rem; color: var(--text); }
     .track p { margin: 0; font-size: .83rem; color: var(--muted); }
+    .bench-strip {
+      display: grid; gap: 12px; margin: 4px 0 28px;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    }
+    .bench-tile {
+      padding: 14px 16px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(14,19,29,.95), rgba(10,14,22,.95));
+      border: 1px solid var(--border);
+    }
+    .bench-tile strong {
+      display: block; font-size: 1.15rem; font-weight: 800; color: var(--amber-hi);
+      letter-spacing: -.01em; margin-bottom: 3px;
+    }
+    .bench-tile span { display: block; font-size: .8rem; color: var(--muted); line-height: 1.45; }
+    .bench-tile em { font-style: normal; color: var(--teal-hi); font-weight: 700; }
     .card-links { display: flex; flex-wrap: wrap; gap: 10px 12px; font-size: .82rem; font-weight: 700; }
     .card-links a.sub { color: var(--muted); font-weight: 600; }
     .card-links a.sub:hover { color: var(--text); }
@@ -273,14 +288,34 @@
     <section class="hero">
       <span class="eyebrow">RV Anveshana Open-Source Documentation Hub</span>
       <h1>KiranaLang &amp; Native Ecosystem</h1>
-      <p>Structured tutorials, practical how-to guides, architecture topics, and complete KDoc API references for KiranaLang (VM, Native AOT, bare-metal MCU firmware) and its native desktop, data, imaging, AI, embedded, and tooling stack.</p>
+      <p>Structured tutorials, practical how-to guides, architecture topics, and complete KDoc API references for KiranaLang (VM, Native AOT with Adaptive GC, bare-metal MCU firmware) and its native desktop, data, imaging, AI, embedded, and tooling stack.</p>
       <div class="hero-btns">
         <a class="btn btn-primary" href="https://rvanveshana.github.io/kiranalang/">Explore KiranaLang Docs &rarr;</a>
-        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/tutorials/01-cli-task-manager/">Hands-On Tutorials</a>
+        <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/tooling/aot-and-benchmarks/">Verified Benchmarks</a>
         <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranalang/playground/">WASM Playground</a>
         <a class="btn btn-outline" href="https://rvanveshana.github.io/kiranadoc/latest/">KiranaDoc (~0.1s Docs)</a>
       </div>
     </section>
+
+    <h2 class="sec-title">Verified Native AOT Benchmarks &amp; Memory <small><a href="https://rvanveshana.github.io/kiranalang/tooling/aot-and-benchmarks/">Full 16-Workload Report &rarr;</a></small></h2>
+    <div class="bench-strip">
+      <div class="bench-tile">
+        <strong>16 ms &middot; 10M Loop</strong>
+        <span><em>1.75&times; faster than Go</em> (28 ms) &amp; <em>145&times; faster than Python</em> (2333 ms)</span>
+      </div>
+      <div class="bench-tile">
+        <strong>11 ms &middot; fib(32)</strong>
+        <span><em>1.27&times; faster than Go</em> (14 ms) &amp; <em>50&times; faster than Python</em> (548 ms)</span>
+      </div>
+      <div class="bench-tile">
+        <strong>2 ms Dict &middot; 5 ms JSON</strong>
+        <span>Beats Go 1.26 (3 ms / 7 ms) with unboxed int dicts &amp; streaming JSON</span>
+      </div>
+      <div class="bench-tile">
+        <strong>15.7 MB Peak RAM</strong>
+        <span>Adaptive AOT GC reclaims <em>1 GB buffer churn</em> in 0.66s &middot; <code>660 B</code> MCU <code>.bin</code></span>
+      </div>
+    </div>
 
     <h2 class="sec-title">Start Here &mdash; Documentation Paths <small>Tutorials · How-to · Topics · Reference</small></h2>
     <div class="tracks">
@@ -311,7 +346,7 @@
       <article class="card">
         <div>
           <div class="card-top"><h3>KiranaLang</h3><span class="tag tag-amber">v0.7 · Core</span></div>
-          <p>Trilingual (English, Kannada Unicode &amp; Kanglish) programming language with Bytecode VM, Native AOT compiler, bare-metal <code>--embedded</code> (.bin/.hex), 16 stdlib modules, LSP, and DAP debugger.</p>
+          <p>Trilingual (English, Kannada Unicode &amp; Kanglish) programming language with Bytecode VM, Native AOT compiler with Adaptive Mark-and-Sweep GC, bare-metal <code>--embedded</code> (.bin/.hex), 16 stdlib modules, LSP, and DAP debugger.</p>
         </div>
         <div class="card-links">
           <a href="https://rvanveshana.github.io/kiranalang/">Docs &rarr;</a>
